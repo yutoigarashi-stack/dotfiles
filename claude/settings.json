@@ -143,5 +143,14 @@
         ]
       }
     ]
+  },
+  "voice": {
+    "enabled": true,
+    "mode": "hold"
+  },
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "xhigh"
+    }
   }
 }
