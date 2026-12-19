@@ -98,5 +98,19 @@
   "language": "japanese",
   "defaultMode": "acceptEdits",
   "effortLevel": "high",
-  "tui": "default"
+  "tui": "default",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "^(startup|resume|clear|compact|fork)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME/.claude/hooks/herdr-agent-state.sh\" session",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
 }
