@@ -15,6 +15,11 @@
 - **ブランチ戦略**: 1 PR につき 1 ブランチ。大きな変更は個別に検証・レビューできる PR に分割し、独立した PR はそれぞれ `main` から分岐する
   - 指定がない限り PR / トピックブランチの作成は必須
 - **ブランチ命名規則**: `<type>/<kebab-case-description>`（type はコミットメッセージ規約の type に準拠。例: `docs/add-claude-md`）
+- **PR の rebase**: base に遅れた PR は、ローカルの `git rebase` と push ではなく `gh pr update-branch <number> --rebase` で更新する（GitHub 側で rebase される。`--rebase` を省くと merge commit になる）
+  - approve が外れるかは、原則として rebase の手段ではなく PR の差分が変わったかで決まる。approve 済みの PR の rebase に、差分を変える修正を混ぜないこと
+  - 実行後、ローカルブランチは `git pull --rebase origin <branch>` で追従する
+  - 競合で失敗した場合だけローカルで rebase し、`git push --force-with-lease` で push する。競合の解消で差分が変わると approve が外れうるため、push 後に `reviewDecision` を確認して報告する
+  - スタックに入っている PR には使わず、`gh stack sync`（競合した場合は `gh stack rebase`）で更新する
 - **マージ方法**: `gh pr merge <number> --squash --subject "<type>(<scope>): <説明> (#<number>)"` で squash merge する（末尾に PR 番号を付与すること）
 - **ブランチ削除**: マージ後、ローカルブランチは削除する。リモートブランチは削除しない（PR 番号から作業記録を辿れるようにするため）
 - **Stacked PR**: 前の PR に依存する場合のみ、そのブランチを起点に `gh stack`（`init` / `add` / `submit`）で積み重ねる
